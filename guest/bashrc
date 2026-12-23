@@ -1,0 +1,2 @@
+PS1='\w $ '
+echo 'Station 94   |   Type exit to close. Click the desktop for the menu.'

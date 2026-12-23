@@ -1,0 +1,17 @@
+RGBPath "/usr/X11/lib/X11/rgb"
+FontPath "/usr/X11/lib/fonts/misc/"
+FontPath "/usr/X11/lib/fonts/75dpi/"
+Keyboard
+ AutoRepeat 500 25
+ ServerNumLock
+PS/2 "/dev/ps2aux"
+VGA256
+ Chipset "clgd543x"
+ VideoRam 1024
+ Option "noaccel"
+ Virtual 800 600
+ ViewPort 0 0
+ Modes "800x600" "640x480"
+ModeDB
+ "800x600"  40  800 840 968 1056  600 601 605 628
+ "640x480"  25  640 664 760 800   480 491 493 525

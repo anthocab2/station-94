@@ -1,0 +1,16 @@
+#!/bin/sh
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+export PATH
+echo "Slackware 2.0.0"
+uname -a
+/sbin/e2fsck -p /dev/hda1
+if [ $? -gt 1 ]; then echo "Check the disk before continuing"; exit 1; fi
+mount -w -n -o remount /
+rm -f /etc/mtab /etc/nologin /etc/utmp
+touch /etc/utmp
+mount -avt nonfs
+hostname station94
+swapon -a
+/sbin/update &
+ldconfig
+date

@@ -1,0 +1,45 @@
+StdForeColor black
+StdBackColor #c8cbd0
+HiForeColor white
+HiBackColor #001473
+Font 9x15bold
+WindowFont 9x15bold
+IconFont 9x15
+ClickToFocus
+RandomPlacement
+DeskTopSize 1x1
+EdgeScroll 0 0
+BoundaryWidth 4
+Popup "Estacion"
+ Title "Station 94"
+ Exec "Terminal" exec taller Terminal &
+ Exec "Editor" exec taller Editor &
+ Exec "Files" exec taller Files &
+ Exec "My programs" exec taller Programs &
+ Exec "Journal" exec taller Journal &
+ Exec "Guide" exec taller Guide &
+ Exec "Shutdown" exec taller Shutdown &
+EndPopup
+Popup "Ventana"
+ Move "Move"
+ Resize "Resize"
+ Iconify "Minimize"
+ Delete "Close"
+ Destroy "Terminate"
+EndPopup
+Mouse 1 R A Popup "Estacion"
+Mouse 3 R A Popup "Estacion"
+Mouse 0 1 A Popup "Ventana"
+Mouse 0 2 A Iconify
+Mouse 1 TS A Move
+Mouse 1 F A Resize
+Mouse 1 I A Iconify
+Mouse 3 TS A Popup "Ventana"
+Key F1 A M Popup "Estacion"
+Key F2 A M Popup "Ventana"
+Key F3 A M CirculateUp
+Key F4 A M Delete
+Key F6 A M Exec "Terminal" exec taller Terminal &
+Key F7 A M Exec "My programs" exec taller Programs &
+Key F8 A M Exec "Journal" exec taller Journal &
+Key F10 A M Exec "Shutdown" exec taller Shutdown &

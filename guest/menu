@@ -1,0 +1,9 @@
+#!/bin/bash
+cd "$HOME/Taller" || exit 1
+echo "STATION 94    /    MY PROGRAMS"
+echo
+PS3="Pick a program number (Ctrl-D to close): "
+select file in ./*.py; do
+ [ -f "$file" ] || continue
+ exec /usr/local/bin/probar "$(basename "$file")"
+done

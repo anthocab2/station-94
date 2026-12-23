@@ -1,0 +1,24 @@
+STATION 94    /    SEPTEMBER 1994
+
+Editor     F2 saves. F5 saves and runs. F1 opens help.
+Files      Your work lives in ~/Taller. New adds .py for you.
+Examples   F3 copies a demo. F5 saves edits in a new file and runs it.
+History    Ctrl+Z undoes edits. Ctrl+Y redoes them. Enter keeps indentation.
+Editing    Select with the mouse or Ctrl+A. Use Ctrl+C, Ctrl+X and Ctrl+V.
+Windows    Click Paste code on the Windows bar. Review before sending.
+           Only send trusted ASCII code. The app never runs a paste.
+Terminal   Run uname -a, free, df / or ls. Type exit to leave the shell.
+Desktop    Click the desktop background for the window manager menu.
+Programs   Alt+F6 terminal, Alt+F7 program list, Alt+F8 journal.
+Mouse      Move outside the screen to leave. F12 realigns the pointer.
+Storage    Save and use Power off before closing the Windows launcher.
+
+Try changing 7 / 2 to 7.0 / 2 in hello.py. Compare both answers.
+In cube.py, try Pause, Reverse and Color. Edit step to change speed.
+In orbit.py, the moon angle runs seven times faster than the planet.
+The journal writes to station-notes.txt. It survives a cold boot.
+
+Use the old syntax. For example, print "Hello" works here.
+The emulated PC has no network adapter. Use only trusted programs.
+
+Press q to return.

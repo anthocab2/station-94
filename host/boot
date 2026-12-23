@@ -1,0 +1,18 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+[[ "$1" =~ ^[1-2][0-9]{3}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}$ ]] || exit 2
+[[ $(stat -c %s estacion94.raw) = 524288000 ]] || exit 3
+[[ $(od -An -tx1 -j510 -N2 estacion94.raw | tr -d ' ') == 55aa ]] || exit 4
+[[ $(od -An -tx1 -j450 -N1 estacion94.raw | tr -d ' ') == 83 ]] || exit 5
+if [[ -x sistema/usr/bin/qemu-system-i386 ]]; then
+    export LD_LIBRARY_PATH=$PWD/sistema/usr/lib/x86_64-linux-gnu
+    export QEMU_MODULE_DIR=$LD_LIBRARY_PATH/qemu
+    emu=(sistema/usr/bin/qemu-system-i386 -L sistema/usr/share/seabios)
+else
+    emu=(/usr/bin/qemu-system-i386)
+fi
+exec dbus-run-session --config-file=privado.conf -- /usr/bin/python3 -I pantalla.py "${emu[@]}" \
+  -audiodev none,id=silent -name 'Station 94' -machine isapc -accel tcg -cpu 486 -smp 1 -m 16M \
+  -vga cirrus -display dbus -nic none -serial none -parallel none -monitor none -boot order=c \
+  -drive if=ide,index=0,format=raw,file=estacion94.raw -rtc base="$1",clock=rt -no-reboot

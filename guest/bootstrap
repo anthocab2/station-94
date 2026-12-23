@@ -1,0 +1,20 @@
+#!/bin/sh
+exec </dev/tty1 >/dev/tty1 2>&1
+PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/bin:/usr/X11/bin
+export PATH
+src=/usr/src/python-1.0.3
+echo "Building Python 1.0.3 in Slackware. Please wait."
+if su student -c "$src/build-python" > /var/adm/build-python 2>&1
+then
+ cp "$src/console" /usr/local/bin/python &&
+ cp "$src/graphical" /usr/local/bin/tkpython &&
+ chmod 755 /usr/local/bin/python /usr/local/bin/tkpython &&
+ su student -c '/usr/local/bin/tkpython -c "import os, math, tkinter, Tkinter"' >> /var/adm/build-python 2>&1 &&
+ /sbin/lilo -v > /var/adm/lilo 2>&1 &&
+ touch /var/adm/built
+fi
+tail -10 /var/adm/build-python
+cat /var/adm/lilo
+sync
+sleep 2
+/sbin/shutdown -t1 -r now

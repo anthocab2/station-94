@@ -1,0 +1,11 @@
+#!/bin/sh
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+echo "Syncing the disk..."
+date > /var/adm/apagado
+sync
+swapoff -a >> /var/adm/apagado 2>&1
+umount /proc >> /var/adm/apagado 2>&1
+echo "sync, swapoff, umount /proc. Remounting the root filesystem read-only." >> /var/adm/apagado
+sync
+mount -n -o remount,ro / && echo "Root filesystem read-only. Powering off."
+sleep 2

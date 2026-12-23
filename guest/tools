@@ -1,0 +1,12 @@
+#!/bin/bash
+cd "$HOME/Taller" || exit 1
+case "$1" in
+Terminal) exec xterm -geometry 74x22+18+58 -title "Terminal   /   Workshop" -fn 10x20 -sb -sl 500 -bg '#041537' -fg white -cr '#ffd75e' ;;
+Editor) exec wish -f /usr/local/bin/azul.tcl ;;
+Xedit) exec xedit -geometry 685x440+45+58 ;;
+Files) exec xfilemanager ;;
+Journal) exec xterm -geometry 68x15+50+145 -title Journal -bg '#001462' -fg white -fn 10x20 -e /usr/local/bin/probar journal.py ;;
+Programs) exec xterm -geometry 66x18+60+100 -title "My programs" -bg '#001462' -fg white -fn 10x20 -e /usr/local/bin/programas ;;
+Guide) exec xterm -geometry 76x25+45+60 -title Guide -fn 9x15bold -e less /usr/local/bin/guide.txt ;;
+Shutdown) touch "$HOME/.apagar" ;;
+esac

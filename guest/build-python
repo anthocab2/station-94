@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+cd /usr/src/python-1.0.3
+./configure
+make
+./python -c 'import sys; print sys.version; print 7/2,7.0/2'
+cp python console
+# The guest filesystem records timestamps to the second. Force a full Tk relink.
+sleep 2
+rm -f Modules/config.o Modules/libModules.a python
+echo 'tkinter _tkinter.o -I/usr/include/tcl -L/usr/X11/lib -ltk -ltcl -lX11 -lm' >> Modules/Setup
+make
+cp python graphical

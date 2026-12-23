@@ -2,7 +2,7 @@
 
 **What could you build with 16 MiB of RAM and a 486?**
 
-Power on a September 1994 Linux PC from Windows. Write Python in a blue editor, run it on the emulated processor and keep your work on a 500 MiB hard drive. The first program takes seven lines. By the fourth, you're rotating a wireframe cube.
+Station 94 lets you experience what it was like to program within the limits of a September 1994 PC. Power it on from Windows, write Python in a blue editor and see how far you can get with one emulated 486, 16 MiB of shared memory and a 500 MiB hard drive.
 
 ![A wireframe cube rotating in Tkinter on the Station 94 desktop](assets/cube.gif)
 
@@ -45,7 +45,17 @@ The transfer accepts up to 8,192 ASCII characters after expanding tabs. Use stra
 
 ## What 1994 feels like
 
-- **One 486-class CPU, 16 MiB RAM, 500 MiB IDE disk and 800 × 600 graphics.** The kernel reserves some RAM. The root partition shares the disk with swap. QEMU uses software emulation, so speed depends on the host.
+The desktop, editor and your program all draw on the same 16 MiB of RAM. Try three small experiments to see where those resources go.
+
+1. **Memory.** Open **Tools → Terminal** and type `free`. Leave that terminal open, run the cube from the editor and switch back to the terminal. Run `free` again. How did the used and free columns change?
+2. **Storage.** Type `df /` to see how much space is left for your files. The 500 MiB disk also holds Linux, the development tools and a separate swap partition.
+3. **Graphics.** In a copy of `cube.py`, change `v.after(40, draw, a)` to `v.after(100, draw, a)`. The program now waits longer between frames. Watch how the motion changes while the same eight points and twelve lines create the illusion of depth.
+
+The resource limits are real inside the guest. QEMU runs on your modern computer, so the animation speed won't tell you exactly how fast a physical 486 would have been.
+
+### Inside the PC
+
+- **One 486-class CPU, 16 MiB RAM, 500 MiB IDE disk and 800 × 600 graphics.** Linux reserves some RAM for the kernel.
 - **Slackware 2.0.0, Linux 1.0.9, XFree86 2.1.1 and FVWM.** Try **Tools → Terminal** and type `uname -a`, `free` or `df /`. Type `exit` to return.
 - **A reconstructed Python 1.0.3 with early Tkinter.** Try `print "Hello"` and `raw_input()`. Python 3 syntax, pip and modern libraries are outside this environment. [See the reconstruction notes](docs/INSIDE.md#python-provenance).
 - **A persistent, offline machine.** Work lives in `~/Taller`. The virtual date starts in September 1994. No network adapter, shared host directories or port forwarding. Run only trusted practice code.
